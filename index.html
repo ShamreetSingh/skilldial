@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skilldial - Find Local Professionals</title>
+    <link rel="icon" href="logooo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    
+    <style>
+        html {
+    scroll-behavior: smooth;
+}
+        /* Styles for the Dynamic Hero Section with Video Background */
+        .hero-video-section {
+            position: relative;
+            width: 100%;
+            height: 400px; /* Set a fixed height for the video section */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* Ensure video doesn't overflow */
+        }
+        .hero-video-section h2 {
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5); /* Stronger shadow for readability over video */
+            color: white; /* Ensure text is white over video */
+        }
+        .hero-video-section p {
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4); /* Stronger shadow for readability over video */
+            color: white; /* Ensure text is white over video */
+        }
+        /* Ensure primary color text is still visible */
+        .hero-video-section h2 .text-primary-color {
+            color: var(--primary-color); /* Keep the primary color for the highlighted text */
+            text-shadow: none; /* Remove shadow from this specific span if it causes issues */
+        }
+       /* Ensure loading-bar starts at 0 and animates */
+        .loading-bar {
+            width: 0%; /* Initial state for animation */
+            /* Animation will be applied by JS */
+        }
+/* Aesthetic enhancements for the loading bar */
+        .loading-bar-container {
+            height: 8px; /* Slightly thicker bar */
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); /* Subtle inner shadow */
+        }
+
+        #loading-fill-bar {
+            background: linear-gradient(90deg, #0087ed, #007A70); /* Gradient fill */
+            box-shadow: 0 0 5px rgba(0, 169, 157, 0.5); /* Subtle glow */
+        }
+        @keyframes load-progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+
+
+        
+/* Animation for "Crafted by Shamreet Singh" text glow */
+@keyframes text-glow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(0, 169, 157, 0.4), /* Subtle glow */
+                     0 0 10px rgba(0, 169, 157, 0.2);
+    }
+    50% {
+        text-shadow: 0 0 10px rgba(1, 156, 146, 0.8), /* Brighter glow */
+                     0 0 20px rgba(0, 169, 157, 0.5);
+    }
+}
+/* New Animation for Typewriter Cursor */
+@keyframes typing-cursor {
+    from { border-right-color: var(--primary-color); }
+    to { border-right-color: transparent; }
+}
+
+.animate-typing-cursor {
+    animation: typing-cursor 0.75s step-end infinite;
+}
+#typed-text {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 4px solid var(--primary-color); /* Cursor */
+            animation: typing-cursor 0.75s step-end infinite; /* Apply cursor animation */
+            /* max-width: 100%; */ /* Removed, will rely on parent's flex/block behavior */
+            box-sizing: border-box;
+            vertical-align: bottom;
+            white-space: nowrap; /* Keep nowrap during typing for effect */
+            /* Add min-width to ensure it doesn't collapse entirely */
+            min-width: 1px; /* Smallest possible width */
+        }
+        /* Add a rule to allow wrapping AFTER typing is done, controlled by JS */
+        #typed-text.typed {
+            white-space: normal;
+            word-wrap: break-word; /* Ensure long words break */
+            max-width: 100%; /* Re-apply max-width after typing for wrapping */
+        }
+
+       
+.animate-text-glow {
+    animation: text-glow 3s infinite alternate ease-in-out; /* Apply the glow animation */
+    color: var(--primary-color); /* Ensure the text itself has a color */
+    opacity: 1; /* Ensure it's fully visible */
+}
+.animate-pulse-logo {
+    animation: pulse-logo 2s infinite ease-in-out;
+}
+
+
+       /* --- Message Box Card Specifics --- */
+        #message-box-card {
+            max-width: 460px; /* Keep a reasonable max-width */
+            width: 100%; /* Ensure responsiveness */
+            height: 350px; /* Set a fixed height for the message box card */
+            display: flex; /* Use flexbox for internal layout */
+            flex-direction: column; /* Stack children vertically */
+            padding-right: 15px; /* Ensure space for scrollbar */
+            box-sizing: border-box; /* Include padding in width/height */
+            /* Ensure the content inside can scroll */
+            overflow: hidden; /* Hide overflow of the card itself */
+        }
+        /* Styles for vertical scrolling in message box content */
+        #message-box-content {
+            overflow-y: auto; /* Enables vertical scrolling if content overflows */
+            flex-grow: 1; /* Allow content to grow and take available space */
+            padding-right: 10px; /* Add some padding for the scrollbar */
+            display: block; /* Revert to block display for vertical stacking */
+            white-space: normal; /* Allow text to wrap normally */
+            /* No max-height needed here if parent has fixed height and flex-grow */
+        }
+        /* Specific styles for message box title to prevent overflow */
+        #message-box-title {
+            word-wrap: break-word; /* Allow long titles to wrap */
+            overflow-wrap: break-word;
+            white-space: normal; /* Ensure text wraps */
+            padding-right: 50px; /* Increased padding to give more space for the close button */
+            box-sizing: border-box; /* Include padding in width */
+            flex-grow: 1; /* Allow title to take available space */
+            text-align: center; /* Center the title */
+            line-height: 1.2; /* Adjust line height for better wrapping */
+        }
+        /* Ensure the close button is positioned relative to the card */
+        #close-message-box {
+            top: 10px; /* Adjust vertical position */
+            right: 10px; /* Adjust horizontal position */
+            position: absolute; /* Ensure it's absolutely positioned within the card */
+            z-index: 10; /* Ensure it's above the title */
+        }
+        #message-box-content .contact-entry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        /* Adjust spacing and wrapping for elements inside contact-entry */
+        #message-box-content .contact-entry .font-medium {
+            /* This is the person's name */
+            flex-grow: 1; /* Allow name to take up available space */
+            flex-basis: auto; /* Allow content to determine initial size */
+            margin-right: 10px; /* Space between name and number/icons group */
+            white-space: normal; /* Allow name to wrap */
+            word-wrap: break-word; /* Break long words if necessary */
+            overflow-wrap: break-word; /* Modern equivalent for word-wrap */
+        }
+        #message-box-content .contact-entry .flex.items-center {
+            /* This div contains the number and call/whatsapp icons */
+            flex-shrink: 0; /* Prevent this group from shrinking */
+            /* margin-left: auto; */ /* Removed, space-between on parent handles it */
+            text-align: right; /* Align text within this group to the right */
+            min-width: 100px; /* Ensure minimum width for number + icons group */
+            white-space: nowrap; /* Keep number and icons on one line together */
+        }
+        #message-box-content .contact-entry .font-bold {
+            /* This is the number */
+            white-space: nowrap; /* Keep number on one line */
+            flex-shrink: 0; /* Prevent number from shrinking */
+        }
+        #message-box-content .contact-entry .fas, #message-box-content .contact-entry .fab {
+            font-size: 1.1em;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-container">
+                <img src="logo.png" alt="Skilldial Logo" class="logo">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About</a>
+                <a href="contact.html">Contact</a>
+                
+            </nav>
+        </div>
+    </header>
+<!-- Preloader Overlay -->
+    <div id="preloader" class="fixed inset-0 bg-blue-200 flex flex-col items-center justify-center z-[9999] transition-opacity duration-700 opacity-100">
+        <img src="logo.png" alt="Skilldial Logo" class="w-64 h-auto mb-8 animate-pulse-logo">
+        <div class="loading-bar-container w-64 h-2 bg-blue-200 rounded-full overflow-hidden">
+<div id="loading-fill-bar" class="loading-bar h-full rounded-full"></div>
+        </div>
+        <p class="text-sm text-blue-500 mt-4">Loading Skilldial...</p>
+    </div>
+    <!-- Dynamic Hero Section with Video Background -->
+    <section class="hero-video-section relative w-full overflow-hidden py-12 md:py-20 border-b border-border-color">
+        <!-- Background Video -->
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+            <source src="animation.mp4" type="video/mp4">
+            <!-- Fallback for browsers that don't support video tag -->
+            Your browser does not support the video tag.
+        </video>
+        <!-- Overlay to darken video and ensure text readability -->
+        <div class="absolute inset-0 bg-gray-900 opacity-60 z-10"></div>
+
+        <div class="relative z-20 max-w-6xl mx-auto px-4 text-center text-white">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+                <span class="text-primary-color">Specifically Crafted for the Residents of Sirhind City.</span>
+            </h2>
+            <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">
+                Your local hub to connect with skilled professionals at one place.
+            </p>
+            
+        </div>
+    </section>
+<!-- Crafted by Shamreet Singh Section - Typewriter Effect -->
+    <section id="craftedBySection" class="crafted-by-section py-12 bg-white text-center border-b border-border-color opacity-0 transition-opacity duration-1000 ease-out">
+        <div class="container">
+            <p class="text-xl md:text-2xl font-semibold text-gray-700">
+                <span id="typed-text" class="relative inline-block overflow-hidden whitespace-nowrap border-r-4 border-primary-color pr-1 animate-typing-cursor"></span>
+            </p>
+        </div>
+    </section>
+    <!-- Search Bar Section (Moved below hero) -->
+    <section class="py-8 bg-white border-b border-border-color">
+        <div class="container text-center">
+            <div class="search-bar-container max-w-xl mx-auto">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-bar" placeholder="Search for a service (e.g., 'plumber', 'painter')...">
+            </div>
+        </div>
+    </section>
+
+    <main id="services" class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div id="service-grid" class="service-grid">
+        </div>
+        
+        <p id="no-results" class="no-results-message" style="display: none;">
+            Sorry, no services found matching your search.
+        </p>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Skilldial. All Rights Reserved.</p>
+            <p>Crafted by Shamreet Singh</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="message-box" class="fixed inset-0 backdrop-blur-sm bg-gray-900 bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div id="message-box-card" class="bg-gradient-to-br from-white to-blue-50 p-8 rounded-xl shadow-3xl border border-primary-color/30 max-w-sm w-full text-center relative transform scale-95 opacity-0 transition-all duration-300 ease-out overflow-hidden">
+            <button id="close-message-box" class="absolute top-3 right-3 bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-2xl font-bold hover:bg-red-700 transition-colors duration-200 z-10">&times;</button>
+            <h3 id="message-box-title" class="text-3xl font-extrabold mb-4 text-primary-color relative z-10"></h3>
+            <div id="message-box-content" class="text-lg text-gray-800 mb-6 text-left space-y-3 relative z-10">
+                <!-- Contact details will be dynamically inserted here -->
+            </div>
+            <div class="absolute inset-0 bg-blue-200 opacity-50 rounded-xl pointer-events-none"></div>
+        </div>
+    </div>
+<!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="fixed bottom-6 right-6 bg-blue-400 text-white p-3 rounded-full shadow-lg transition-all
+    duration-300 transform scale-0 opacity-0 z-50 hover:bg-primary-color focus:outline-none focus:ring-2 focus:ring-primary-color focus:ring-opacity-75">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+    <script src="script.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script src="firebase-config.js"></script>
+
+    <script>
+        const userEmailElement = document.getElementById('user-email');
+        const logoutButton = document.getElementById('logout-button');
+
+        // The "Guard": Check authentication state
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                // User is signed in.
+                console.log('Access granted for:', user.email);
+                userEmailElement.textContent = `Signed in as: ${user.email}`;
+            } else {
+                // No user is signed in. Redirect to login page.
+                console.log('Access denied. Redirecting to login page.');
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Handle logout
+        logoutButton.addEventListener('click', () => {
+            auth.signOut().then(() => {
+                console.log('User signed out.');
+                // The onAuthStateChanged observer will automatically handle the redirect
+            }).catch((error) => {
+                console.error('Sign Out Error', error);
+            });
+        });
+    </script>
+
+<!-- MESSAGE BOX OVERLAY -->
+<div id="message-box" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div id="message-box-card"
+       class="bg-white w-11/12 max-w-md rounded-lg p-4 transform opacity-0 scale-95 transition-all duration-300">
+
+    <div class="flex justify-between items-center mb-3">
+      <h2 id="message-box-title" class="text-lg font-semibold"></h2>
+      <button id="close-message-box" class="text-xl font-bold">&times;</button>
+    </div>
+
+    <div id="message-box-content"></div>
+
+  </div>
+</div>
+
+
+<!-- Floating Icons Container -->
+<div class="floating-icons">
+    <i class="fas fa-wrench"></i>
+    <i class="fas fa-bolt"></i>
+    <i class="fas fa-hammer"></i>
+    <i class="fas fa-chalkboard-teacher"></i>
+    <i class="fas fa-paint-roller"></i>
+</div>
+
+
+</body>
+</html>

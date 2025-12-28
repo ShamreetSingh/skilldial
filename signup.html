@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superb Sign-Up Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #77c6e3 0%, #24a4d2 100%);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0">
+        
+        <div class="relative md:w-1/2">
+            <img 
+                src="skill.png" 
+                alt="A person coding on a laptop" 
+                class="w-full h-full object-cover rounded-l-2xl hidden md:block"
+            >
+            <div class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50 hidden md:flex flex-col justify-center p-10 text-white rounded-l-2xl">
+                <h2 class="text-4xl font-bold mb-4">Join Our Community</h2>
+                <p class="text-lg">Create an account to unlock a world of skilled persons. Let's get started!</p>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-center p-8 md:p-14 md:w-1/2">
+            <span class="mb-3 text-4xl font-bold">Create Account</span>
+            <span class="font-light text-gray-500 mb-4">
+                Let's get you set up with a new account
+            </span>
+            
+            <div class="py-2">
+                <span class="mb-2 text-md font-medium text-gray-700">Full Name</span>
+                <input 
+                    type="text" 
+                    id="name"
+                    class="w-full p-3 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="John Doe"
+                >
+            </div>
+            
+            <div class="py-2">
+                <span class="mb-2 text-md font-medium text-gray-700">Email Address</span>
+                <input 
+                    type="email" 
+                    id="email"
+                    class="w-full p-3 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="you@example.com"
+                >
+            </div>
+            
+            <div class="py-2">
+                <span class="mb-2 text-md font-medium text-gray-700">Password</span>
+                <input 
+                    type="password" 
+                    id="pass"
+                    class="w-full p-3 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="Enter your password"
+                >
+            </div>
+            
+            <div class="py-2">
+                <span class="mb-2 text-md font-medium text-gray-700">Confirm Password</span>
+                <input 
+                    type="password" 
+                    id="confirmPass"
+                    class="w-full p-3 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="Confirm your password"
+                >
+            </div>
+            
+            <button id="signup-button" class="w-full bg-black text-white p-3 rounded-lg my-6 hover:bg-gray-800 transition-colors duration-300 font-semibold">
+                Create Account
+            </button>
+            
+            <div class="text-center text-gray-500">
+                Already have an account? <a href="login.html" class="font-semibold text-indigo-600 hover:underline">Sign in</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script src="firebase-config.js"></script>
+
+    <script>
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('pass');
+        const confirmPasswordInput = document.getElementById('confirmPass');
+        const signupButton = document.getElementById('signup-button');
+
+        signupButton.addEventListener('click', () => {
+            const name = nameInput.value;
+            const email = emailInput.value;
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            // --- Client-Side Validation ---
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+
+            // --- Firebase Sign-Up ---
+            auth.createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Signed in 
+                    const user = userCredential.user;
+                    
+                    // Add the user's name to their profile
+                    return user.updateProfile({
+                        displayName: name
+                    }).then(() => {
+                        console.log('User created and profile updated:', user);
+                        // Redirect to the main page after profile is updated
+                        window.location.href = 'index.html';
+                    });
+                })
+                .catch((error) => {
+                    // Handle errors here.
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    console.error('Sign-up Error:', errorCode, errorMessage);
+                    alert('Sign-up failed: ' + errorMessage);
+                });
+        });
+    </script>
+</body>
+</html>

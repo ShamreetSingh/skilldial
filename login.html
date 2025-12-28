@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superb Login Page</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>   
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">    
+    
+    <style>
+        /* Custom CSS for gradient background and font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg,  #77c6e3 0%, #24a4d2 100%);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    
+<div id="message-box">...</div>
+
+    <div class="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0">
+        
+        <!-- Left Side (Branding and Image) -->
+        <div class="relative md:w-1/2">
+            <img 
+                src="skill.png" 
+                alt="A person coding on a laptop" 
+                class="w-full h-full object-cover rounded-l-2xl hidden md:block"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/667eea/ffffff?text=Skilldial';"
+            >
+            <!-- Overlay with Text -->
+            <div class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50 hidden md:flex flex-col justify-center p-10 text-white rounded-l-2xl">
+                <h2 class="text-4xl font-bold mb-4">Welcome to Skilldial</h2>
+                <p class="text-lg">Sign in to find the best skilled persons.</p>
+            </div>
+        </div>
+        <!-- Right Side (Login Form) -->
+        <div class="flex flex-col justify-center p-8 md:p-14 md:w-1/2">
+            <span class="mb-3 text-4xl font-bold">Welcome Back</span>
+            <span class="font-light text-gray-500 mb-8">
+                Please enter your details to sign in
+            </span>
+            
+            <!-- Email Input -->
+            <div class="py-4">
+                <span class="mb-2 text-md font-medium text-gray-700">Email Address</span>
+                <input 
+                    type="email" 
+                    id="email"
+                    class="w-full p-3 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="you@example.com"
+                >
+            </div>
+            
+            <!-- Password Input -->
+            <div class="py-4">
+                <span class="mb-2 text-md font-medium text-gray-700">Password</span>
+                <input 
+                    type="password" 
+                    id="pass"
+                    class="w-full p-3 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="Enter your password"
+                >
+            </div> 
+            <!-- Forgot Password -->
+            <div class="flex justify-end w-full py-4">
+                <a href="#" class="font-semibold text-sm text-indigo-600 hover:underline">
+                    Forgot password?
+                </a>
+            </div>
+            
+            <!-- Login Button -->
+            <button id="login-button" class="w-full bg-black text-white p-3 rounded-lg mb-6 hover:bg-gray-800 transition-colors duration-300 font-semibold">
+                Sign In
+            </button>
+            
+            <!-- Sign Up Link -->
+            <div class="text-center text-gray-500 mt-8">
+                Don't have an account? <a href="signup.html" class="font-semibold text-indigo-600 hover:underline">Sign up for free</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <!-- Your Firebase Config (Make sure this file exists) -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Login Logic Script -->
+    <script>
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('pass');
+        const loginButton = document.getElementById('login-button');
+
+        // 1. Check if user is already logged in. If so, redirect them away from the login page.
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                console.log("User already signed in. Redirecting to index.html");
+                window.location.href = 'index.html';
+            }
+        });
+
+        // 2. Handle login button click
+        loginButton.addEventListener('click', () => {
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            // Basic validation
+            if (!email || !password) {
+                alert('Please enter both email and password.');
+                return;
+            }
+
+            // Firebase sign-in
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Signed in successfully
+                    console.log('User signed in:', userCredential.user);
+                    // The onAuthStateChanged observer will handle the redirect automatically,
+                    // but we can also do it here for faster response.
+                    window.location.href = 'index.html';
+                })
+                .catch((error) => {
+                    // Handle errors (e.g., wrong password, user not found)
+                    console.error('Login Error:', error);
+                    alert('Login failed: ' + error.message);
+                });
+        });
+    </script>
+</body>
+</html>

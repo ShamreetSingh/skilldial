@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skilldial - About Us</title>
+    <!-- Link to the main CSS file for consistent styling -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tailwind CSS CDN for additional utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the About page, integrating with existing variables */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfdff; /* Matches your body background */
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .about-section {
+            padding: 4rem 0;
+            background-color: var(--secondary-color); /* Light background */
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .about-content h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-content h1::after {
+            content: '';
+            width: 100px;
+            height: 5px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .grid-item {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .grid-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .grid-item h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .grid-item p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            text-align: left; /* Override justify for grid items */
+        }
+
+        @media (max-width: 768px) {
+            .about-content h1 {
+                font-size: 2.5rem;
+            }
+            .about-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section (Copied from index.html for consistency) -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-container">
+                <img src="logo.png" alt="Skilldial Logo" class="logo">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <h1>About Skilldial & Our Story</h1>
+            <p>
+                Welcome to Skilldial! This platform is the vision of **Shamreet Singh**, a B.Tech student and proud resident of Sirhind, Fatehgarh Sahib, Punjab. My journey began with a simple yet profound observation right here in our beloved city: the challenge many of us face in quickly finding reliable and skilled professionals when we need them most. Whether it's a sudden plumbing issue, a need for an electrician, or planning an event, the search for trusted contacts often involves asking around or tedious online searches.
+            </p>
+            <p>
+                Skilldial was born from a desire to solve this very problem for the people of Sirhind. I envisioned a centralized, meticulously organized hub where you could effortlessly access the contact details of every skilled person in our community – from local plumbers and electricians to caterers and music teachers. Our aim is to eliminate the guesswork and frantic searching, providing a single, trustworthy source for all your service needs, right at your fingertips.
+            </p>
+            <p>
+                Our mission is to empower the residents of Sirhind by connecting them directly with the local talent they need, fostering convenience and trust within our community. For the skilled professionals of Sirhind, Skilldial serves as a dedicated showcase, helping them reach more customers and grow their businesses with ease.
+            </p>
+
+            <div class="about-grid">
+                <div class="grid-item">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Our Vision</h3>
+                    <p>To be the indispensable bridge connecting every resident of Sirhind with the skilled professionals they seek, fostering a thriving local service ecosystem.</p>
+                </div>
+                <div class="grid-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To meticulously organize and provide accessible contact information for all skilled professionals in Sirhind, ensuring convenience and reliability for our community.</p>
+                </div>
+                <div class="grid-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Our Values</h3>
+                    <p>Local Focus, Trust, Accessibility, Community Empowerment, and Simplicity drive our commitment to Sirhind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section (Copied from index.html for consistency) -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Skilldial. All Rights Reserved.</p>
+            <p>Crafted by Shamreet Singh</p>
+            <!-- Removed social media links -->
+            <div class="social-links">
+                <!-- No social media icons here -->
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+/* --- General Setup --- */
+:root {
+    --primary-color: #00A99D; /* Updated to match logo's teal */
+    --primary-hover: #007A70; /* Darker teal for hover */
+    --secondary-color: #f8f9fa;
+    --text-dark: #3A3A3A; /* Updated to match logo's dark grey */
+    --text-light: #6c757d;
+    --border-color: #dee2e6;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --card-hover-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfdff;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 8px; /* For horizontal scrollbars */
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+
+
+/* --- Header & Navigation --- */
+.header {
+    background-color: #F4F7F9; /* New aesthetic background color */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    padding: 0.1rem 0; /* Reduced padding for a shorter header */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color); /* Added a subtle bottom border */
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Updated Logo Styles */
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 160px; /* Reduced logo size */
+    width: 200px;
+}
+
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 25px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+
+.search-bar-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+#search-bar {
+    width: 100%;
+    padding: 15px 20px 15px 50px; /* Left padding for icon */
+    font-size: 1rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#search-bar:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 170, 157, 0.2);
+}
+
+/* --- Main Content & Services Grid --- */
+main {
+    padding: 3rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Service Card Styling --- */
+.service-card {
+    background-color: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allows button to stick to the bottom */
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    flex-grow: 1; /* Pushes button down */
+    margin-bottom: 1rem;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease;
+    align-self: flex-start; /* Button doesn't stretch */
+}
+
+.cta-button:hover {
+    background-color: var(--primary-hover);
+}
+
+.no-results-message {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    padding: 2rem;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--text-dark);
+    color: #fff;
+    padding: 2rem 0;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.social-links a {
+    color: #fff;
+    margin: 0 10px;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .header .container {
+        flex-direction: column;
+    }
+
+    .main-nav {
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-nav a {
+        margin: 0 10px;
+    }
+}
+
+
+
+.locked-numbers {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ===== SKILLDIAL PRIVACY STYLES ===== */
+
+.hidden {
+  display: none;
+}
+
+/* Smooth card animation */
+#message-box-card {
+  transition: all 0.3s ease;
+}
+
+/* Blur for locked numbers */
+.locked-number {
+  filter: blur(6px);
+  user-select: none;
+}
+
+/* Unlock button */
+.unlockBtn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.unlockBtn:hover {
+  text-decoration: underline;
+}
+
+/* OTP modal input safety */
+#otpModal input {
+  outline: none;
+}
+
+#otpModal button {
+  cursor: pointer;
+}
+.floating-icons {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* So icons don’t block clicks */
+    overflow: hidden;
+    z-index: 0; /* behind content */
+}
+
+.floating-icons i {
+    position: absolute;
+    font-size: 24px;
+    color: rgba(0, 169, 157, 0.5); /* semi-transparent */
+   animation: floatAnim 4s linear forwards;
+}
+
+
+/* Multiple icons with random delays and sizes */
+.floating-icons i:nth-child(1) { left: 10%; animation-duration: 7s; font-size: 30px; }
+.floating-icons i:nth-child(2) { left: 30%; animation-duration: 8s; font-size: 24px; }
+.floating-icons i:nth-child(3) { left: 50%; animation-duration: 7s; font-size: 28px; }
+.floating-icons i:nth-child(4) { left: 70%; animation-duration: 8s; font-size: 22px; }
+.floating-icons i:nth-child(5) { left: 90%; animation-duration: 7s; font-size: 26px; }
+
+@keyframes floatAnim {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 8.5; }
+    50% {
+        transform: translateY(50vh) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}

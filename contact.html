@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skilldial - Contact Us</title>
+    <!-- Link to the main CSS file for consistent styling -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tailwind CSS CDN for additional utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Contact page, integrating with existing variables */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfdff; /* Matches your body background */
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            padding: 4rem 0;
+            background-color: var(--secondary-color); /* Light background */
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .contact-content h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .contact-content h1::after {
+            content: '';
+            width: 100px;
+            height: 5px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem 2rem;
+            width: fit-content; /* Adjust width to content */
+            margin: 0 auto; /* Center the items */
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .contact-item a {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-form {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            text-align: left;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 170, 157, 0.2);
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%; /* Make button full width */
+        }
+
+        .contact-form button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-content h1 {
+                font-size: 2.5rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-item {
+                width: 90%; /* Adjust width for smaller screens */
+            }
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section (Copied from index.html for consistency) -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-container">
+                <img src="logo.png" alt="Skilldial Logo" class="logo">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About</a>
+                <a href="contact.html">Contact</a> <!-- Link to the new contact.html -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Us Section -->
+    <section class="contact-section">
+        <div class="contact-content">
+            <h1>Get in Touch with Skilldial</h1>
+            <p class="text-lg text-gray-700 mb-8">
+                We'd love to hear from you! Whether you have a question, feedback, or just want to say hello, feel free to reach out using the options below.
+            </p>
+
+            
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <!-- Updated Email link to include Telegram ID in body -->
+                    <a href="mailto:shamreetskilldial@gmail.com?body=My%20Telegram%20ID%3A%20%40shamreetskilldial">
+                        Email: shamreetskilldial1
+                        @gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Send Us a Message</h2>
+                <form action="https://formspree.io/f/xovldkyg" method="POST">
+                    <div class="mb-4">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="What's your message about?" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section (Copied from index.html for consistency) -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Skilldial. All Rights Reserved.</p>
+            <p>Crafted by Shamreet Singh</p>
+            <!-- Removed social media links -->
+            <div class="social-links">
+                <!-- No social media icons here -->
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
